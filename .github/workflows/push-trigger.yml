@@ -1,0 +1,17 @@
+
+name: Push Trigger Demo
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print message
+        run: echo "GitHub Push detected!"
+
+      - name: Show current branch
+        run: echo "Branch: ${{ github.ref_name }}"
