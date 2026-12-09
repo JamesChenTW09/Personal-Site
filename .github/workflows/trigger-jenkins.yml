@@ -10,6 +10,6 @@ jobs:
     steps:
       - name: Trigger Jenkins job
         run: |
-          curl -X POST
+          curl -X POST \
             --user "james:1190b1771adb0832cda2a8d40d84970af7" \
             "https://blabber-saxophone-opacity.ngrok-free.dev/job/jenkins-job1/build"
