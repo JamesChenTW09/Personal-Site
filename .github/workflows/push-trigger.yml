@@ -12,6 +12,3 @@ jobs:
     steps:
       - name: Print message
         run: echo "GitHub Push detected!"
-
-      - name: Show current branch
-        run: echo "Branch: ${{ github.ref_name }}"
