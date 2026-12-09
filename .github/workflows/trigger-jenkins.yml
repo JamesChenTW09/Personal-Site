@@ -12,4 +12,4 @@ jobs:
         run: |
           curl -X POST \
             --user "james:1190b1771adb0832cda2a8d40d84970af7" \
-            "https://blabber-saxophone-opacity.ngrok-free.dev/job/jenkins-job1/build"
+            "https://github-trigger:3NF3Rq4mIpy5VL8mUwukl7JISaC_3sSy9ifAnU9TFDkVd3dUo@blabber-saxophone-opacity.ngrok-free.dev/job/jenkins-job1/build"
