@@ -1,0 +1,21 @@
+name: Trigger Jenkins
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  trigger-jenkins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Jenkins job
+        env:
+          JENKINS_TRIGGER_URL: ${{ secrets.JENKINS_TRIGGER_URL }}
+          JENKINS_TRIGGER_BASIC_AUTH: ${{ secrets.JENKINS_TRIGGER_BASIC_AUTH }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --user "$JENKINS_TRIGGER_BASIC_AUTH" \
+            --header "Content-Type: application/json" \
+            --data-binary @"$GITHUB_EVENT_PATH" \
+            "$JENKINS_TRIGGER_URL"
