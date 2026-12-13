@@ -1,0 +1,20 @@
+
+name: Runner Connection Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, macOS, ARM64]
+
+    steps:
+      - name: Check Runner
+        run: |
+          echo "Hello from Self-hosted Runner!"
+          echo "Operating System:"
+          uname -a
+          echo "Current User:"
+          whoami
+          echo "Current Directory:"
+          pwd
